@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="peaknutrition/images/logopeak.png">
+<title>PEAK NUTRITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    html {
+  scroll-behavior: smooth;
+}
+    .brand img{
+  width:150px;
+  height:auto;
+  display:block;
+}
+  :root{
+    --bg:#050508;
+    --magenta:#8B5CF6;
+    --lime:#4FA8FF;
+    --blue:#1E3A8A;
+    --paper:#EDF1F7;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0; background:var(--bg); overflow-x:hidden;}
+  body{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--paper);
+    position:relative;
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+ 
+  /* blobs */
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(80px); z-index:0; opacity:.32;
+  }
+  .b1{width:480px; height:480px; background:#4C2E8C; top:-150px; left:-120px; animation:float1 16s ease-in-out infinite;}
+  .b2{width:420px; height:420px; background:#122052; bottom:-160px; right:-100px; animation:float2 20s ease-in-out infinite;}
+  .b3{width:320px; height:320px; background:#1B4C82; top:40%; left:60%; animation:float3 14s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(60px,80px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-70px,-50px);}}
+  @keyframes float3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-40px,60px) scale(1.2);}}
+ 
+  .wrap{max-width:1200px; margin:0 auto; padding:0 30px; position:relative; z-index:2;}
+ 
+  /* marquee */
+  .marquee{
+    background:var(--lime); color:var(--bg);
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.85rem;
+    overflow:hidden; white-space:nowrap; padding:10px 0;
+    transform:rotate(-1.2deg); margin-top:14px;
+    position:relative; z-index:3;
+  }
+  .marquee span{display:inline-block; padding-right:40px; animation:scroll 18s linear infinite;}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+ 
+  header{padding:26px 0 0; position:relative; z-index:3;}
+  header .wrap{display:flex; justify-content:space-between; align-items:center;}
+  .brand{font-family:'Unbounded', sans-serif; font-weight:900; font-size:1.3rem; letter-spacing:-0.5px;}
+  .ig{
+    border:1.5px solid var(--paper); padding:8px 16px; text-decoration:none; color:var(--paper);
+    font-size:0.78rem; transform:rotate(2deg); display:inline-block;
+    transition:background .2s, color .2s, transform .2s;
+  }
+  .ig:hover{background:var(--magenta); border-color:var(--magenta); color:var(--bg); transform:rotate(-2deg) scale(1.05);}
+ 
+  /* hero */
+  .hero{padding:90px 0 60px; position:relative; z-index:3;}
+  .hero h1{
+    font-family:'Unbounded', sans-serif; font-weight:900;
+    font-size:clamp(3rem, 9vw, 7.5rem); line-height:0.92; margin:0;
+    text-transform:uppercase; letter-spacing:-2px;
+    position:relative;
+  }
+  .hero h1 .line2{color:var(--bg); -webkit-text-stroke:2px var(--paper);}
+  .hero h1:hover .glitch{opacity:1;}
+  .glitch{
+    position:absolute; top:0; left:0; z-index:-1; opacity:0;
+    transition:opacity .1s;
+  }
+  .glitch.g1{color:var(--magenta); transform:translate(4px,-3px);}
+  .glitch.g2{color:var(--blue); transform:translate(-4px,3px);}
+ 
+  .hero-sub{
+    margin-top:26px; max-width:420px; font-size:0.95rem; color:#D8CDE8;
+    transform:rotate(-0.5deg);
+  }
+  .chip{
+    display:inline-block; background:var(--magenta); color:var(--bg);
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.72rem;
+    padding:6px 14px; transform:rotate(-3deg); margin-bottom:18px;
+  }
+ 
+  .cta-row{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap;}
+  .filter-bar{padding:10px 0 6px; position:relative; z-index:3;}
+  .filter-bar .wrap{display:flex; gap:12px; flex-wrap:wrap;}
+  .filter-btn{
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.68rem;
+    background:none; border:2px solid var(--paper); color:var(--paper);
+    padding:8px 15px; transform:rotate(-1.5deg);
+    transition:background .2s, color .2s, transform .2s;
+  }
+  .filter-btn:nth-child(even){transform:rotate(1.5deg);}
+  .filter-btn:hover{transform:rotate(0deg) scale(1.05);}
+  .filter-btn.active{background:var(--lime); border-color:var(--lime); color:#07080C;}
+ 
+  .order-btn{
+    margin-top:14px; display:flex; align-items:center; justify-content:center; gap:6px;
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.64rem;
+    background:var(--bg); color:var(--paper); border:2px solid var(--bg);
+    padding:11px 10px; text-decoration:none; text-align:center;
+    transition:background .2s, color .2s;
+  }
+  .order-btn:hover{background:var(--lime); border-color:var(--lime); color:#07080C;}
+  .cta{
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.85rem;
+    background:var(--lime); color:var(--bg); border:none; padding:16px 26px;
+    position:relative; overflow:visible;
+    transform:rotate(1.5deg);
+    transition:transform .2s;
+  }
+  .cta:hover{transform:rotate(-1.5deg) scale(1.05);}
+  .cta-ghost{
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.85rem;
+    background:none; color:var(--paper); border:2px solid var(--paper); padding:14px 24px;
+    transform:rotate(-2deg); transition:transform .2s, background .2s, color .2s;
+  }
+  .cta-ghost:hover{background:var(--paper); color:var(--bg); transform:rotate(2deg);}
+ 
+  /* tilted cards */
+  .cards{
+    padding:70px 0 100px; display:flex; gap:34px; flex-wrap:wrap;
+    justify-content:center; position:relative; z-index:3;
+  }
+  .tcard{
+    width:230px; background:var(--paper); color:var(--bg);
+    padding:20px; position:relative; transform:rotate(var(--r,-4deg));
+    transition:transform .15s ease-out;
+    border:3px solid var(--bg);
+    overflow:hidden;
+  }
+  .img-box{
+    aspect-ratio:1/1;
+    margin:-20px -20px 14px -20px;
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:3px solid var(--bg);
+  }
+  .img-box img{
+  width:78%;
+  height:78%;
+  object-fit:contain;
+  transition:transform .3s ease-out;
+}
+
+.tcard:hover .img-box img{
+  transform:scale(1.08) rotate(-3deg);
+}
+  .img-box.v0{background:var(--lime); color:#07080C;}
+  .img-box.v1{background:var(--bg); color:var(--paper);}
+  .img-box.v2{background:var(--magenta); color:var(--paper);}
+  .img-box.v3{background:var(--blue); color:var(--paper);}
+  .tcard .tag{
+    font-family:'Unbounded', sans-serif; font-weight:700; font-size:0.65rem;
+    background:var(--bg); color:var(--lime); display:inline-block; padding:3px 8px; margin-bottom:10px;
+  }
+  .tcard h3{font-family:'Unbounded', sans-serif; font-size:1.15rem; margin:0 0 8px; line-height:1.1;}
+  .tcard .desc{font-size:0.74rem; margin:0 0 10px; color:#3a3a42; line-height:1.4;}
+  .tcard p{font-size:0.78rem; margin:0; color:#333;}
+  .tcard .price{
+    margin-top:14px; font-family:'Unbounded', sans-serif; font-weight:900; font-size:1.3rem;
+    color:var(--magenta);
+  }
+ 
+  footer{
+    padding:50px 0 40px; position:relative; z-index:3;
+    border-top:2px dashed var(--paper);
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:0.78rem;}
+ 
+  .confetti{
+    position:fixed; width:8px; height:8px; pointer-events:none; z-index:998;
+  }
+</style>
+</head>
+<body>
+ 
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+ 
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="peaknutrition/imagespng/logopeak.png" alt="Peak Nutrition"></span></div>
+    <a class="ig" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">@peaknutritiongt</a>
+  </div>
+</header>
+ 
+<div class="marquee"><span>SUPLEMENTOS REALES ✦ RESULTADOS REALES ✦ PEAK NUTRITION ✦ SUPLEMENTOS REALES ✦ RESULTADOS REALES ✦ PEAK NUTRITION ✦ SUPLEMENTOS REALES ✦ RESULTADOS REALES ✦ PEDÍ POR INSTAGRAM ✦</span></div>
+ 
+<section class="hero">
+  <div class="wrap">
+    <span class="chip">REACH YOUR PEAK</span>
+    <h1 data-hover>
+      SUPERA<br>
+      <span class="line2">TUS LIMITES</span><br>
+      ALCANZA TU PEAK
+      <span class="glitch g1" aria-hidden="true">SUPERA<br><span class="line2" style="color:transparent; -webkit-text-stroke:2px var(--magenta);">TUS LIMITES</span><br>ALCANZA TU PEAK</span>
+      <span class="glitch g2" aria-hidden="true">SUPERA<br><span class="line2" style="color:transparent; -webkit-text-stroke:2px var(--blue);">TUS LIMITES</span><br>ALCANZA TU PEAK</span>
+    </h1>
+    <p class="hero-sub">Suplementos para acompañar tu rendimiento, recuperación y bienestar. Encontrá lo que necesitás para llegar a tu PEAK.</p>
+    <div class="cta-row">
+      <a class="cta" id="confettiBtn" data-hover href="#cardsSection">VER PRODUCTOS ✦</a>
+      <a class="cta-ghost" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">HACER MI PEDIDO →</a>
+    </div>
+  </div>
+</section>
+ 
+<div class="filter-bar">
+  <div class="wrap" id="filterBar">
+    <button class="filter-btn active" data-hover data-filter="todos">todos</button>
+    <button class="filter-btn" data-hover data-filter="proteína">proteína</button>
+    <button class="filter-btn" data-hover data-filter="rendimiento">rendimiento</button>
+    <button class="filter-btn" data-hover data-filter="vitaminas">vitaminas</button>
+    <button class="filter-btn" data-hover data-filter="belleza">belleza</button>
+    <button class="filter-btn" data-hover data-filter="digestivo">digestivo</button>
+    <button class="filter-btn" data-hover data-filter="descanso">descanso</button>
+  </div>
+</div>
+ 
+<section class="cards" id="cardsSection"></section>
+ 
+<footer>
+  <div class="wrap">
+    <div>PEAK NUTRITION - GUATEMALA</div>
+    <div>@peaknutritiongt</div>
+  </div>
+</footer>
+ 
+
+<script>
+  // 52 productos (placeholder — reemplaza con tu catálogo real)
+  const products = [
+    ["Creatina","PEAK NUTRITION","Apoya la fuerza, potencia y rendimiento durante tus entrenamientos.","150g · 30 porciones","Q280.00", "peaknutrition/imagespng/creatina.png"],
+    ["Whey-Protein Chocolate","PEAK NUTRITION","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular.","612g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinachocolate.png"],
+    ["Pre-Entreno","PEAK NUTRITION","Energía, enfoque y resistencia para aprovechar al máximo cada entrenamiento.","200g · 20 porciones","Q440.00",  "peaknutrition/imagespng/preentreno.png"],
+    ["Recharge","PEAK NUTRITION","Energía y concentración para combatir el cansancio durante el día.","210g · 35 porciones","Q520.00",  "peaknutrition/imagespng/recharge.png"],
+    ["Radiant Mind","PEAK NUTRITION","Gomitas formuladas para apoyar el enfoque, la memoria y la concentración.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/radiantmind.png"],
+    ["Whey-Protein Lemon","PEAK NUTRITION","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular después de entrenar.","558g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinalimon.png"],
+    ["L-Carnitina Apple","PEAK NUTRITION","Apoya el metabolismo energético y complementa tu rendimiento durante el entrenamiento y tu rutina diaria.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitinaapple.png"],
+    ["Omega-3","PEAK NUTRITION","Aporta EPA y DHA para complementar tu nutrición y apoyar la salud cardiovascular y cerebral.","42g · 30 tabletas","Q440.00", "peaknutrition/imagespng/omega3.png"],
+    ["Multivitamina Mujer","PEAK NUTRITION","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","101g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicomujer.png"],
+    ["Multivitamina Hombre","PEAK NUTRITION","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","98g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicohombre.png"],
+    ["Restore","PEAK NUTRITION","Fórmula con minerales esenciales para apoyar la recuperación, la relajación y el descanso nocturno.","240g · 40 porciones","Q520.00", "peaknutrition/imagespng/restore.png"],
+    ["Hydro Drops","PEAK NUTRITION","Ácido hialurónico y vitamina C para apoyar la hidratación, elasticidad y apariencia saludable de la piel.","30ml","Q360.00", "peaknutrition/imagespng/hydrodrops.png"],
+    ["Electrolitos","PEAK NUTRITION","Repone electrolitos y líquidos para mantener la hidratación y apoyar el rendimiento y la recuperación.","65g · 14 tabletas efervecentes","Q176.00","peaknutrition/imagespng/electrolitos.png"],
+    ["Spirulina","PEAK NUTRITION","Fuente de nutrientes y antioxidantes que complementa tu alimentación y apoya el bienestar general.","78g · 60 tabletas","Q360.00", "peaknutrition/imagespng/spirulina.png"],
+    ["Serenity Tea Frambuesa","PEAK MUTRITION","Infusión sin cafeína ni azúcar, ideal para relajarte y disfrutar de un momento de calma.","30 sobres","Q240.00", "peaknutrition/imagespng/serenity.png"],
+    ["Whey-Protein Canela","PEAK NUTRITION","20 g de proteína por porción para apoyar el crecimiento muscular, la recuperación y el rendimiento diario.","562g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinacanela.png"],
+    ["L-Carnitina Frutas","PEAK NUTRITION","Bebida con L-Carnitina y vitamina B6 para complementar un estilo de vida activo y apoyar el metabolismo energético.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitina.png"],
+    ["L-Carnitina Shots","PEAK NUTRITION","L-Carnitina en prácticos shots, ideal para complementar tu rutina y apoyar el metabolismo energético y el rendimiento.","50ml · 15 shots","Q480.00", "peaknutrition/imagespng/lcarnitinashot.png"],
+    ["Recharge Sticks","PEAK NUTRITION","Prácticos sobres para complementar tu energía, concentración y rendimiento durante los días más exigentes.","210g · 35 sobres","Q560.00", "peaknutrition/imagespng/rechargesticks.png"],
+    ["Gomitas Vinagre de Manzana","PEAK NUTRITION","Gomitas con vinagre de manzana y prebióticos para complementar la digestión y apoyar el bienestar intestinal.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/gomitasvinagredemanzana.png"],
+    ["Gomitas Green + Berry","PEAK NUTRITION","Mezcla de vitaminas, vegetales y frutos rojos para complementar tu nutrición, energía y bienestar diario.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/greenberry.png"],
+    ["Gomitas Cyclical","PEAK NUTRITION","Fórmula botánica diseñada para apoyar el bienestar y la comodidad durante el ciclo menstrual.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/cyclical.png"],
+    ["Sambucus","PEAK NUTRITION","Fórmula con saúco negro, vitamina C y zinc para complementar el cuidado del sistema inmunológico.","58.9g · 15 tabletas efervecentes","Q240.00", "peaknutrition/imagespng/sambucus.png"],
+    ["Vitamina B12","PEAK NUTRITION","Vitamina B12 en spray para complementar tus niveles diarios y apoyar el metabolismo energético y el sistema nervioso.","20ml · 100 sprays","Q140.00", "peaknutrition/imagespng/vitaminab12.png"],
+    ["Vitamina D3","PEAK NUTRITION","Vitamina D3 en spray para apoyar la salud ósea, muscular y el funcionamiento normal del sistema inmunológico.","20ml · 100 sprays","Q280.00", "peaknutrition/imagespng/vitaminad3.png"],
+    ["Vitamina C","PEAK NUTRITION","Fórmula efervescente con vitamina C, vitamina D y zinc para apoyar las defensas y el bienestar diario.","62g · 15 tabletas efervescentes","Q240.00", "peaknutrition/imagespng/vitaminactabletas.png"],
+    ["Calcio + Magnesio","PEAK NUTRITION","Combinación de calcio, magnesio y colágeno para apoyar huesos, músculos y el funcionamiento normal del organismo.","50g · 30 tabletas","Q200.00", "peaknutrition/imagespng/calcio.png"],
+    ["Colágeno Hidrolizado","PEAK NUTRITION","Colágeno con vitamina C y ácido hialurónico para apoyar la elasticidad de la piel, articulaciones, cabello y uñas.","250g · 25 porciones","Q530.00", "peaknutrition/imagespng/colageno.png"],
+    ["Colágeno Hidrolizado Chocolate","PEAK NUTRITION","Colágeno sabor chocolate con proteína, ácido hialurónico y vitaminas para apoyar piel, cabello, uñas y articulaciones.","210g · 15 porciones","Q640.00", "peaknutrition/imagespng/colagenochocolate.png"],
+    ["Colageno Tabletas","PEAK NUTRITION","Colágeno en prácticas tabletas con vitamina C para apoyar la piel, el cabello, las uñas y las articulaciones.","36.5g · 30 tabletas","Q240.00", "peaknutrition/imagespng/colagenotabletas.png"],
+    ["Colageno Shot","PEAK NUTRITION","Colágeno en prácticos shots con ácido hialurónico, vitaminas y biotina para apoyar la piel, cabello y uñas.","50ml · 15 shots","Q680.00", "peaknutrition/imagespng/colagenoshot.png"],
+    ["Combo Mente Clara","PEAK NUTRITION","Una selección de productos pensada para complementar el enfoque, la concentración y el bienestar mental durante tu día.","","Q1,640.00", "peaknutrition/imagespng/clearmind.png"],
+    ["Combo Morning Glow","PEAK NUTRITION","Una rutina completa para complementar tu nutrición y comenzar el día cuidando tu energía y bienestar.","","Q1,760.00", "peaknutrition/imagespng/morningglow.png"],
+    ["Aloe Mango","PEAK NUTRITION","Bebida con aloe vera y sabor mango, ideal para complementar tu hidratación, digestión y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemango.png"],
+    ["Aloe Mandarina","PEAK NUTRITION","Bebida con aloe vera y sabor mandarina para complementar la digestión, hidratación y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemandarina.webp"],
+    ["Shake Caramelo","PEAK NUTRITION","Batido sabor caramelo, cremoso y práctico, ideal para complementar tu alimentación de forma deliciosa y conveniente.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakecaramelo.png"],
+    ["Shake Galleta","PEAK NUTRITION","Batido sabor galleta, cremoso y práctico, ideal para complementar tu alimentación en cualquier momento del día.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakegalleta.png"],
+    ["Cafe de Achicoria","PEAK NUTRITION","Alternativa al café con achicoria, sabor suave y menor contenido de cafeína para disfrutar caliente o fría.","100g · 25 porciones","Q200.00", "peaknutrition/imagespng/cafechicory.png"],
+    ["Cafe de Achicoria + Colageno","PEAK NUTRITION","Café de achicoria con colágeno hidrolizado y menor contenido de cafeína, ideal para complementar tu rutina diaria.","100g · 25 porciones","Q280.00", "peaknutrition/imagespng/cafechichorycolageno.png"],
+    ["Cafe de Achicoria Sticks","PEAK NUTRITION","Café de achicoria en prácticos sobres, con inulina, vitaminas y minerales para disfrutar donde quieras.","80g · 20 sobres","Q256.00", "peaknutrition/imagespng/cafechicorysticks.png"],
+    ["Cafe de Hongos","PEAK NUTRITION","Café con 10 hongos funcionales y achicoria, ideal para complementar el enfoque, la energía y el bienestar diario.","105g · 30 porciones","Q280.00", "peaknutrition/imagespng/cafehongos.png"],
+    ["Serenity Tea Bergamota","PEAK NUTRITION","Infusión sabor bergamota, sin cafeína ni azúcar, ideal para disfrutar un momento de calma y relajación.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenityearl.png"],
+    ["Serenity Tea Limon","PEAK NUTRITION","Infusión sabor limón, sin cafeína ni azúcar, perfecta para relajarte y disfrutar caliente o fría.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitylimon.png"],
+    ["Serenity Tea Durazno","PEAK NUTRITION","Infusión sabor durazno, sin cafeína ni azúcar, ideal para disfrutar un momento refrescante de calma.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitypeach.png"],
+    ["Superfoods","PEAK NUTRITION","Sistema de superfoods diseñado para complementar la energía, hidratación y bienestar general dentro de tu rutina diaria.","","Q840.00", "peaknutrition/imagespng/superfoods.png"],
+    ["Combo Sistema Balanceado Mujer","PEAK NUTRITION","Selección completa para complementar la nutrición, energía y bienestar de la mujer dentro de su rutina diaria.","","Q2,480.00", "peaknutrition/imagespng/sistemabalanceado.png"],
+    ["Combo Sistema Digestivo","PEAK NUTRITION","Productos seleccionados para complementar la digestión y apoyar el equilibrio y bienestar intestinal diario.","","Q800.00", "peaknutrition/imagespng/combosistemadigestivo.png"],
+    ["Combo Activo","PEAK NUTRITION","Un sistema completo pensado para complementar tu nutrición, energía y rendimiento en un estilo de vida activo.","","Q2,760", "peaknutrition/imagespng/comboactivo.png"],
+    ["Combo Colageno","PEAK NUTRITION","Combina dos presentaciones de colágeno para complementar el cuidado diario de piel, cabello, uñas y articulaciones.","","Q1,160", "peaknutrition/imagespng/combocolageno.png"],
+    ["Combo L-Carnitina","PEAK NUTRITION","Dos sabores de L-Carnitina para complementar tu metabolismo energético y acompañar un estilo de vida activo.","","Q720.00", "peaknutrition/imagespng/combolcarnitina.png"],
+    ["Combo Recharge + Restore","PEAK NUTRITION","Combina energía para el día y recuperación para la noche en una rutina pensada para mantener tu ritmo.","","Q920.00", "peaknutrition/imagespng/comborechargerestore.png"],
+    ["Shaker","PEAK NUTRITION","Shaker Nutriplus práctico y resistente, ideal para preparar y llevar tus suplementos a donde quieras.","","Q99.00", "peaknutrition/imagespng/shaker.png"]
+  ];
+ 
+  const iconSVG = `<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+        <rect x="35" y="6" width="30" height="14" rx="3"/>
+        <path d="M30 20 L70 20 L76 110 Q76 116 70 116 L30 116 Q24 116 24 110 Z"/>
+        <line x1="32" y1="50" x2="68" y2="50"/>
+      </svg>`;
+ 
+  const cardsSection = document.getElementById('cardsSection');
+  products.forEach(([name, tag, desc, pres, price, image], i) => {
+    const rot = ((i*37) % 9) - 4; // -4deg a 4deg, variado pero estable
+    const variant = i % 4;
+    const card = document.createElement('div');
+    card.className = 'tcard';
+    card.setAttribute('data-hover', '');
+    card.dataset.cat = tag;
+    card.style.setProperty('--r', rot + 'deg');
+    card.innerHTML = `
+      <div class="img-box v${variant}"><img src="${image}" alt="${name}"></div>
+      <span class="tag">${tag}</span>
+      <h3>${name.toUpperCase()}</h3>
+      <p class="desc">${desc}</p>
+      <p>${pres}</p>
+      <div class="price">${price}</div>
+      <a class="order-btn" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">realiza tu pedido &rarr;</a>
+    `;
+    cardsSection.appendChild(card);
+  });
+ 
+  // tilt cards
+  document.querySelectorAll('.tcard').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - 0.5;
+      const py = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `rotate(${py*10}deg) scale(1.06) translate(${px*6}px, ${py*6}px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+  });
+ 
+  // filtro por categoría
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.tcard').forEach(card => {
+        card.style.display = (filter === 'todos' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+ 
+  // confetti burst
+  const colors = ['#4FA8FF','#8B5CF6','#1E3A8A','#EDF1F7','#0B0E14'];
+  document.getElementById('confettiBtn').addEventListener('click', (e)=>{
+    for(let i=0;i<26;i++){
+      const c = document.createElement('div');
+      c.className='confetti';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.left = e.clientX+'px';
+      c.style.top = e.clientY+'px';
+      document.body.appendChild(c);
+      const angle = Math.random()*Math.PI*2;
+      const dist = 80+Math.random()*140;
+      const dx = Math.cos(angle)*dist;
+      const dy = Math.sin(angle)*dist;
+      c.animate([
+        {transform:'translate(0,0) rotate(0deg)', opacity:1},
+        {transform:`translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity:0}
+      ], {duration:700+Math.random()*400, easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish = ()=>c.remove();
+    }
+  });
+</script>
+ 
+</body>
+</html>
