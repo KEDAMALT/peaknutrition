@@ -196,7 +196,7 @@
  
 <header>
   <div class="wrap">
-    <div class="brand"><img src="peaknutrition/imagespng/logopeak.png" alt="Peak Nutrition"></span></div>
+    <div class="brand"><img src="peaknutrition/imagespng/logopeak.png" alt="Peak Nutrition"></div>
     <a class="ig" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">@peaknutritiongt</a>
   </div>
 </header>
@@ -216,20 +216,20 @@
     <p class="hero-sub">Suplementos para acompañar tu rendimiento, recuperación y bienestar. Encontrá lo que necesitás para llegar a tu PEAK.</p>
     <div class="cta-row">
       <a class="cta" id="confettiBtn" data-hover href="#cardsSection">VER PRODUCTOS ✦</a>
-      <a class="cta-ghost" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">HACER MI PEDIDO →</a>
+      <a class="cta-ghost" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">HACER MI PEDIDO &rarr;</a>
     </div>
   </div>
 </section>
  
 <div class="filter-bar">
   <div class="wrap" id="filterBar">
-    <button class="filter-btn active" data-hover data-filter="todos">todos</button>
-    <button class="filter-btn" data-hover data-filter="proteína">proteína</button>
-    <button class="filter-btn" data-hover data-filter="rendimiento">rendimiento</button>
-    <button class="filter-btn" data-hover data-filter="vitaminas">vitaminas</button>
-    <button class="filter-btn" data-hover data-filter="belleza">belleza</button>
-    <button class="filter-btn" data-hover data-filter="digestivo">digestivo</button>
-    <button class="filter-btn" data-hover data-filter="descanso">descanso</button>
+    <button class="filter-btn active" data-hover data-filter="todos">TODOS</button>
+    <button class="filter-btn" data-hover data-filter="deporte">DEPORTE</button>
+    <button class="filter-btn" data-hover data-filter="vitaminas">VITAMINAS</button>
+    <button class="filter-btn" data-hover data-filter="belleza">BELLEZA</button>
+    <button class="filter-btn" data-hover data-filter="nutrición">NUTRICIÓN</button>
+    <button class="filter-btn" data-hover data-filter="bienestar">BIENESTAR</button>
+    <button class="filter-btn" data-hover data-filter="combos">COMBOS</button>
   </div>
 </div>
  
@@ -244,67 +244,61 @@
  
 
 <script>
-  // 52 productos (placeholder — reemplaza con tu catálogo real)
+  // 52 productos, cada uno con su categoría real para el filtro
   const products = [
-    ["Creatina","PEAK NUTRITION","Apoya la fuerza, potencia y rendimiento durante tus entrenamientos.","150g · 30 porciones","Q280.00", "peaknutrition/imagespng/creatina.png"],
-    ["Whey-Protein Chocolate","PEAK NUTRITION","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular.","612g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinachocolate.png"],
-    ["Pre-Entreno","PEAK NUTRITION","Energía, enfoque y resistencia para aprovechar al máximo cada entrenamiento.","200g · 20 porciones","Q440.00",  "peaknutrition/imagespng/preentreno.png"],
-    ["Recharge","PEAK NUTRITION","Energía y concentración para combatir el cansancio durante el día.","210g · 35 porciones","Q520.00",  "peaknutrition/imagespng/recharge.png"],
-    ["Radiant Mind","PEAK NUTRITION","Gomitas formuladas para apoyar el enfoque, la memoria y la concentración.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/radiantmind.png"],
-    ["Whey-Protein Lemon","PEAK NUTRITION","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular después de entrenar.","558g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinalimon.png"],
-    ["L-Carnitina Apple","PEAK NUTRITION","Apoya el metabolismo energético y complementa tu rendimiento durante el entrenamiento y tu rutina diaria.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitinaapple.png"],
-    ["Omega-3","PEAK NUTRITION","Aporta EPA y DHA para complementar tu nutrición y apoyar la salud cardiovascular y cerebral.","42g · 30 tabletas","Q440.00", "peaknutrition/imagespng/omega3.png"],
-    ["Multivitamina Mujer","PEAK NUTRITION","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","101g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicomujer.png"],
-    ["Multivitamina Hombre","PEAK NUTRITION","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","98g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicohombre.png"],
-    ["Restore","PEAK NUTRITION","Fórmula con minerales esenciales para apoyar la recuperación, la relajación y el descanso nocturno.","240g · 40 porciones","Q520.00", "peaknutrition/imagespng/restore.png"],
-    ["Hydro Drops","PEAK NUTRITION","Ácido hialurónico y vitamina C para apoyar la hidratación, elasticidad y apariencia saludable de la piel.","30ml","Q360.00", "peaknutrition/imagespng/hydrodrops.png"],
-    ["Electrolitos","PEAK NUTRITION","Repone electrolitos y líquidos para mantener la hidratación y apoyar el rendimiento y la recuperación.","65g · 14 tabletas efervecentes","Q176.00","peaknutrition/imagespng/electrolitos.png"],
-    ["Spirulina","PEAK NUTRITION","Fuente de nutrientes y antioxidantes que complementa tu alimentación y apoya el bienestar general.","78g · 60 tabletas","Q360.00", "peaknutrition/imagespng/spirulina.png"],
-    ["Serenity Tea Frambuesa","PEAK MUTRITION","Infusión sin cafeína ni azúcar, ideal para relajarte y disfrutar de un momento de calma.","30 sobres","Q240.00", "peaknutrition/imagespng/serenity.png"],
-    ["Whey-Protein Canela","PEAK NUTRITION","20 g de proteína por porción para apoyar el crecimiento muscular, la recuperación y el rendimiento diario.","562g · 20 porciones","Q1,120.00", "peaknutrition/imagespng/proteinacanela.png"],
-    ["L-Carnitina Frutas","PEAK NUTRITION","Bebida con L-Carnitina y vitamina B6 para complementar un estilo de vida activo y apoyar el metabolismo energético.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitina.png"],
-    ["L-Carnitina Shots","PEAK NUTRITION","L-Carnitina en prácticos shots, ideal para complementar tu rutina y apoyar el metabolismo energético y el rendimiento.","50ml · 15 shots","Q480.00", "peaknutrition/imagespng/lcarnitinashot.png"],
-    ["Recharge Sticks","PEAK NUTRITION","Prácticos sobres para complementar tu energía, concentración y rendimiento durante los días más exigentes.","210g · 35 sobres","Q560.00", "peaknutrition/imagespng/rechargesticks.png"],
-    ["Gomitas Vinagre de Manzana","PEAK NUTRITION","Gomitas con vinagre de manzana y prebióticos para complementar la digestión y apoyar el bienestar intestinal.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/gomitasvinagredemanzana.png"],
-    ["Gomitas Green + Berry","PEAK NUTRITION","Mezcla de vitaminas, vegetales y frutos rojos para complementar tu nutrición, energía y bienestar diario.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/greenberry.png"],
-    ["Gomitas Cyclical","PEAK NUTRITION","Fórmula botánica diseñada para apoyar el bienestar y la comodidad durante el ciclo menstrual.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/cyclical.png"],
-    ["Sambucus","PEAK NUTRITION","Fórmula con saúco negro, vitamina C y zinc para complementar el cuidado del sistema inmunológico.","58.9g · 15 tabletas efervecentes","Q240.00", "peaknutrition/imagespng/sambucus.png"],
-    ["Vitamina B12","PEAK NUTRITION","Vitamina B12 en spray para complementar tus niveles diarios y apoyar el metabolismo energético y el sistema nervioso.","20ml · 100 sprays","Q140.00", "peaknutrition/imagespng/vitaminab12.png"],
-    ["Vitamina D3","PEAK NUTRITION","Vitamina D3 en spray para apoyar la salud ósea, muscular y el funcionamiento normal del sistema inmunológico.","20ml · 100 sprays","Q280.00", "peaknutrition/imagespng/vitaminad3.png"],
-    ["Vitamina C","PEAK NUTRITION","Fórmula efervescente con vitamina C, vitamina D y zinc para apoyar las defensas y el bienestar diario.","62g · 15 tabletas efervescentes","Q240.00", "peaknutrition/imagespng/vitaminactabletas.png"],
-    ["Calcio + Magnesio","PEAK NUTRITION","Combinación de calcio, magnesio y colágeno para apoyar huesos, músculos y el funcionamiento normal del organismo.","50g · 30 tabletas","Q200.00", "peaknutrition/imagespng/calcio.png"],
-    ["Colágeno Hidrolizado","PEAK NUTRITION","Colágeno con vitamina C y ácido hialurónico para apoyar la elasticidad de la piel, articulaciones, cabello y uñas.","250g · 25 porciones","Q530.00", "peaknutrition/imagespng/colageno.png"],
-    ["Colágeno Hidrolizado Chocolate","PEAK NUTRITION","Colágeno sabor chocolate con proteína, ácido hialurónico y vitaminas para apoyar piel, cabello, uñas y articulaciones.","210g · 15 porciones","Q640.00", "peaknutrition/imagespng/colagenochocolate.png"],
-    ["Colageno Tabletas","PEAK NUTRITION","Colágeno en prácticas tabletas con vitamina C para apoyar la piel, el cabello, las uñas y las articulaciones.","36.5g · 30 tabletas","Q240.00", "peaknutrition/imagespng/colagenotabletas.png"],
-    ["Colageno Shot","PEAK NUTRITION","Colágeno en prácticos shots con ácido hialurónico, vitaminas y biotina para apoyar la piel, cabello y uñas.","50ml · 15 shots","Q680.00", "peaknutrition/imagespng/colagenoshot.png"],
-    ["Combo Mente Clara","PEAK NUTRITION","Una selección de productos pensada para complementar el enfoque, la concentración y el bienestar mental durante tu día.","","Q1,640.00", "peaknutrition/imagespng/clearmind.png"],
-    ["Combo Morning Glow","PEAK NUTRITION","Una rutina completa para complementar tu nutrición y comenzar el día cuidando tu energía y bienestar.","","Q1,760.00", "peaknutrition/imagespng/morningglow.png"],
-    ["Aloe Mango","PEAK NUTRITION","Bebida con aloe vera y sabor mango, ideal para complementar tu hidratación, digestión y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemango.png"],
-    ["Aloe Mandarina","PEAK NUTRITION","Bebida con aloe vera y sabor mandarina para complementar la digestión, hidratación y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemandarina.webp"],
-    ["Shake Caramelo","PEAK NUTRITION","Batido sabor caramelo, cremoso y práctico, ideal para complementar tu alimentación de forma deliciosa y conveniente.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakecaramelo.png"],
-    ["Shake Galleta","PEAK NUTRITION","Batido sabor galleta, cremoso y práctico, ideal para complementar tu alimentación en cualquier momento del día.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakegalleta.png"],
-    ["Cafe de Achicoria","PEAK NUTRITION","Alternativa al café con achicoria, sabor suave y menor contenido de cafeína para disfrutar caliente o fría.","100g · 25 porciones","Q200.00", "peaknutrition/imagespng/cafechicory.png"],
-    ["Cafe de Achicoria + Colageno","PEAK NUTRITION","Café de achicoria con colágeno hidrolizado y menor contenido de cafeína, ideal para complementar tu rutina diaria.","100g · 25 porciones","Q280.00", "peaknutrition/imagespng/cafechichorycolageno.png"],
-    ["Cafe de Achicoria Sticks","PEAK NUTRITION","Café de achicoria en prácticos sobres, con inulina, vitaminas y minerales para disfrutar donde quieras.","80g · 20 sobres","Q256.00", "peaknutrition/imagespng/cafechicorysticks.png"],
-    ["Cafe de Hongos","PEAK NUTRITION","Café con 10 hongos funcionales y achicoria, ideal para complementar el enfoque, la energía y el bienestar diario.","105g · 30 porciones","Q280.00", "peaknutrition/imagespng/cafehongos.png"],
-    ["Serenity Tea Bergamota","PEAK NUTRITION","Infusión sabor bergamota, sin cafeína ni azúcar, ideal para disfrutar un momento de calma y relajación.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenityearl.png"],
-    ["Serenity Tea Limon","PEAK NUTRITION","Infusión sabor limón, sin cafeína ni azúcar, perfecta para relajarte y disfrutar caliente o fría.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitylimon.png"],
-    ["Serenity Tea Durazno","PEAK NUTRITION","Infusión sabor durazno, sin cafeína ni azúcar, ideal para disfrutar un momento refrescante de calma.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitypeach.png"],
-    ["Superfoods","PEAK NUTRITION","Sistema de superfoods diseñado para complementar la energía, hidratación y bienestar general dentro de tu rutina diaria.","","Q840.00", "peaknutrition/imagespng/superfoods.png"],
-    ["Combo Sistema Balanceado Mujer","PEAK NUTRITION","Selección completa para complementar la nutrición, energía y bienestar de la mujer dentro de su rutina diaria.","","Q2,480.00", "peaknutrition/imagespng/sistemabalanceado.png"],
-    ["Combo Sistema Digestivo","PEAK NUTRITION","Productos seleccionados para complementar la digestión y apoyar el equilibrio y bienestar intestinal diario.","","Q800.00", "peaknutrition/imagespng/combosistemadigestivo.png"],
-    ["Combo Activo","PEAK NUTRITION","Un sistema completo pensado para complementar tu nutrición, energía y rendimiento en un estilo de vida activo.","","Q2,760", "peaknutrition/imagespng/comboactivo.png"],
-    ["Combo Colageno","PEAK NUTRITION","Combina dos presentaciones de colágeno para complementar el cuidado diario de piel, cabello, uñas y articulaciones.","","Q1,160", "peaknutrition/imagespng/combocolageno.png"],
-    ["Combo L-Carnitina","PEAK NUTRITION","Dos sabores de L-Carnitina para complementar tu metabolismo energético y acompañar un estilo de vida activo.","","Q720.00", "peaknutrition/imagespng/combolcarnitina.png"],
-    ["Combo Recharge + Restore","PEAK NUTRITION","Combina energía para el día y recuperación para la noche en una rutina pensada para mantener tu ritmo.","","Q920.00", "peaknutrition/imagespng/comborechargerestore.png"],
-    ["Shaker","PEAK NUTRITION","Shaker Nutriplus práctico y resistente, ideal para preparar y llevar tus suplementos a donde quieras.","","Q99.00", "peaknutrition/imagespng/shaker.png"]
+    ["Creatina","deporte","Apoya la fuerza, potencia y rendimiento durante tus entrenamientos.","150g · 30 porciones","Q280.00", "peaknutrition/imagespng/creatina.png"],
+    ["Whey-Protein Chocolate","deporte","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular.","612g · 20 porciones","Q899.00", "peaknutrition/imagespng/proteinachocolate.png"],
+    ["Pre-Entreno","deporte","Energía, enfoque y resistencia para aprovechar al máximo cada entrenamiento.","200g · 20 porciones","Q440.00",  "peaknutrition/imagespng/preentreno.png"],
+    ["Recharge","deporte","Energía y concentración para combatir el cansancio durante el día.","210g · 35 porciones","Q520.00",  "peaknutrition/imagespng/recharge.png"],
+    ["Radiant Mind","bienestar","Gomitas formuladas para apoyar el enfoque, la memoria y la concentración.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/radiantmind.png"],
+    ["Whey-Protein Lemon","deporte","21 g de proteína por porción para apoyar la recuperación y el crecimiento muscular después de entrenar.","558g · 20 porciones","Q899.00", "peaknutrition/imagespng/proteinalimon.png"],
+    ["L-Carnitina Apple","deporte","Apoya el metabolismo energético y complementa tu rendimiento durante el entrenamiento y tu rutina diaria.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitinaapple.png"],
+    ["Omega-3","vitaminas","Aporta EPA y DHA para complementar tu nutrición y apoyar la salud cardiovascular y cerebral.","42g · 30 tabletas","Q440.00", "peaknutrition/imagespng/omega3.png"],
+    ["Multivitamina Mujer","vitaminas","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","101g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicomujer.png"],
+    ["Multivitamina Hombre","vitaminas","Vitaminas y minerales esenciales para complementar la nutrición, energía y bienestar diario.","98g · 60 tabletas","Q320.00", "peaknutrition/imagespng/multivitaminicohombre.png"],
+    ["Restore","bienestar","Fórmula con minerales esenciales para apoyar la recuperación, la relajación y el descanso nocturno.","240g · 40 porciones","Q520.00", "peaknutrition/imagespng/restore.png"],
+    ["Hydro Drops","belleza","Ácido hialurónico y vitamina C para apoyar la hidratación, elasticidad y apariencia saludable de la piel.","30ml","Q360.00", "peaknutrition/imagespng/hydrodrops.png"],
+    ["Electrolitos","deporte","Repone electrolitos y líquidos para mantener la hidratación y apoyar el rendimiento y la recuperación.","65g · 14 tabletas efervecentes","Q176.00","peaknutrition/imagespng/electrolitos.png"],
+    ["Spirulina","vitaminas","Fuente de nutrientes y antioxidantes que complementa tu alimentación y apoya el bienestar general.","78g · 60 tabletas","Q360.00", "peaknutrition/imagespng/spirulina.png"],
+    ["Serenity Tea Frambuesa","bienestar","Infusión sin cafeína ni azúcar, ideal para relajarte y disfrutar de un momento de calma.","30 sobres","Q240.00", "peaknutrition/imagespng/serenity.png"],
+    ["Whey-Protein Canela","deporte","20 g de proteína por porción para apoyar el crecimiento muscular, la recuperación y el rendimiento diario.","562g · 20 porciones","Q899.00", "peaknutrition/imagespng/proteinacanela.png"],
+    ["L-Carnitina Frutas","deporte","Bebida con L-Carnitina y vitamina B6 para complementar un estilo de vida activo y apoyar el metabolismo energético.","450ml","Q400.00", "peaknutrition/imagespng/lcarnitina.png"],
+    ["L-Carnitina Shots","deporte","L-Carnitina en prácticos shots, ideal para complementar tu rutina y apoyar el metabolismo energético y el rendimiento.","50ml · 15 shots","Q480.00", "peaknutrition/imagespng/lcarnitinashot.png"],
+    ["Recharge Sticks","deporte","Prácticos sobres para complementar tu energía, concentración y rendimiento durante los días más exigentes.","210g · 35 sobres","Q560.00", "peaknutrition/imagespng/rechargesticks.png"],
+    ["Gomitas Vinagre de Manzana","vitaminas","Gomitas con vinagre de manzana y prebióticos para complementar la digestión y apoyar el bienestar intestinal.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/gomitasvinagredemanzana.png"],
+    ["Gomitas Green + Berry","vitaminas","Mezcla de vitaminas, vegetales y frutos rojos para complementar tu nutrición, energía y bienestar diario.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/greenberry.png"],
+    ["Gomitas Cyclical","vitaminas","Fórmula botánica diseñada para apoyar el bienestar y la comodidad durante el ciclo menstrual.","165g · 60 gomitas","Q320.00", "peaknutrition/imagespng/cyclical.png"],
+    ["Sambucus","vitaminas","Fórmula con saúco negro, vitamina C y zinc para complementar el cuidado del sistema inmunológico.","58.9g · 15 tabletas efervecentes","Q240.00", "peaknutrition/imagespng/sambucus.png"],
+    ["Vitamina B12","vitaminas","Vitamina B12 en spray para complementar tus niveles diarios y apoyar el metabolismo energético y el sistema nervioso.","20ml · 100 sprays","Q140.00", "peaknutrition/imagespng/vitaminab12.png"],
+    ["Vitamina D3","vitaminas","Vitamina D3 en spray para apoyar la salud ósea, muscular y el funcionamiento normal del sistema inmunológico.","20ml · 100 sprays","Q280.00", "peaknutrition/imagespng/vitaminad3.png"],
+    ["Vitamina C","vitaminas","Fórmula efervescente con vitamina C, vitamina D y zinc para apoyar las defensas y el bienestar diario.","62g · 15 tabletas efervescentes","Q240.00", "peaknutrition/imagespng/vitaminactabletas.png"],
+    ["Calcio + Magnesio","vitaminas","Combinación de calcio, magnesio y colágeno para apoyar huesos, músculos y el funcionamiento normal del organismo.","50g · 30 tabletas","Q200.00", "peaknutrition/imagespng/calcio.png"],
+    ["Colágeno Hidrolizado","belleza","Colágeno con vitamina C y ácido hialurónico para apoyar la elasticidad de la piel, articulaciones, cabello y uñas.","250g · 25 porciones","Q530.00", "peaknutrition/imagespng/colageno.png"],
+    ["Colágeno Hidrolizado Chocolate","belleza","Colágeno sabor chocolate con proteína, ácido hialurónico y vitaminas para apoyar piel, cabello, uñas y articulaciones.","210g · 15 porciones","Q640.00", "peaknutrition/imagespng/colagenochocolate.png"],
+    ["Colageno Tabletas","belleza","Colágeno en prácticas tabletas con vitamina C para apoyar la piel, el cabello, las uñas y las articulaciones.","36.5g · 30 tabletas","Q240.00", "peaknutrition/imagespng/colagenotabletas.png"],
+    ["Colageno Shot","belleza","Colágeno en prácticos shots con ácido hialurónico, vitaminas y biotina para apoyar la piel, cabello y uñas.","50ml · 15 shots","Q680.00", "peaknutrition/imagespng/colagenoshot.png"],
+    ["Combo Mente Clara","combos","Una selección de productos pensada para complementar el enfoque, la concentración y el bienestar mental durante tu día.","","Q1,640.00", "peaknutrition/imagespng/clearmind.png"],
+    ["Combo Morning Glow","combos","Una rutina completa para complementar tu nutrición y comenzar el día cuidando tu energía y bienestar.","","Q1,760.00", "peaknutrition/imagespng/morningglow.png"],
+    ["Aloe Mango","belleza","Bebida con aloe vera y sabor mango, ideal para complementar tu hidratación, digestión y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemango.png"],
+    ["Aloe Mandarina","belleza","Bebida con aloe vera y sabor mandarina para complementar la digestión, hidratación y bienestar diario.","450ml","Q400.00", "peaknutrition/imagespng/aloemandarina.webp"],
+    ["Shake Caramelo","nutrición","Batido sabor caramelo, cremoso y práctico, ideal para complementar tu alimentación de forma deliciosa y conveniente.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakecaramelo.png"],
+    ["Shake Galleta","nutrición","Batido sabor galleta, cremoso y práctico, ideal para complementar tu alimentación en cualquier momento del día.","728g · 50 scoops","Q720.00", "peaknutrition/imagespng/shakegalleta.png"],
+    ["Cafe de Achicoria","nutrición","Alternativa al café con achicoria, sabor suave y menor contenido de cafeína para disfrutar caliente o fría.","100g · 25 porciones","Q200.00", "peaknutrition/imagespng/cafechicory.png"],
+    ["Cafe de Achicoria + Colageno","nutrición","Café de achicoria con colágeno hidrolizado y menor contenido de cafeína, ideal para complementar tu rutina diaria.","100g · 25 porciones","Q280.00", "peaknutrition/imagespng/cafechichorycolageno.png"],
+    ["Cafe de Achicoria Sticks","nutrición","Café de achicoria en prácticos sobres, con inulina, vitaminas y minerales para disfrutar donde quieras.","80g · 20 sobres","Q256.00", "peaknutrition/imagespng/cafechicorysticks.png"],
+    ["Cafe de Hongos","nutrición","Café con 10 hongos funcionales y achicoria, ideal para complementar el enfoque, la energía y el bienestar diario.","105g · 30 porciones","Q280.00", "peaknutrition/imagespng/cafehongos.png"],
+    ["Serenity Tea Bergamota","bienestar","Infusión sabor bergamota, sin cafeína ni azúcar, ideal para disfrutar un momento de calma y relajación.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenityearl.png"],
+    ["Serenity Tea Limon","bienestar","Infusión sabor limón, sin cafeína ni azúcar, perfecta para relajarte y disfrutar caliente o fría.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitylimon.png"],
+    ["Serenity Tea Durazno","bienestar","Infusión sabor durazno, sin cafeína ni azúcar, ideal para disfrutar un momento refrescante de calma.","51g · 30 sobres","Q240.00", "peaknutrition/imagespng/serenitypeach.png"],
+    ["Superfoods","nutrición","Sistema de superfoods diseñado para complementar la energía, hidratación y bienestar general dentro de tu rutina diaria.","","Q840.00", "peaknutrition/imagespng/superfoods.png"],
+    ["Combo Sistema Balanceado Mujer","combos","Selección completa para complementar la nutrición, energía y bienestar de la mujer dentro de su rutina diaria.","","Q2,480.00", "peaknutrition/imagespng/sistemabalanceado.png"],
+    ["Combo Sistema Digestivo","combos","Productos seleccionados para complementar la digestión y apoyar el equilibrio y bienestar intestinal diario.","","Q800.00", "peaknutrition/imagespng/combosistemadigestivo.png"],
+    ["Combo Activo","combos","Un sistema completo pensado para complementar tu nutrición, energía y rendimiento en un estilo de vida activo.","","Q2,760", "peaknutrition/imagespng/comboactivo.png"],
+    ["Combo Colageno","combos","Combina dos presentaciones de colágeno para complementar el cuidado diario de piel, cabello, uñas y articulaciones.","","Q1,160", "peaknutrition/imagespng/combocolageno.png"],
+    ["Combo L-Carnitina","combos","Dos sabores de L-Carnitina para complementar tu metabolismo energético y acompañar un estilo de vida activo.","","Q720.00", "peaknutrition/imagespng/combolcarnitina.png"],
+    ["Combo Recharge + Restore","combos","Combina energía para el día y recuperación para la noche en una rutina pensada para mantener tu ritmo.","","Q920.00", "peaknutrition/imagespng/comborechargerestore.png"],
+    ["Shaker","deporte","Shaker Nutriplus práctico y resistente, ideal para preparar y llevar tus suplementos a donde quieras.","","Q99.00", "peaknutrition/imagespng/shaker.png"]
   ];
- 
-  const iconSVG = `<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
-        <rect x="35" y="6" width="30" height="14" rx="3"/>
-        <path d="M30 20 L70 20 L76 110 Q76 116 70 116 L30 116 Q24 116 24 110 Z"/>
-        <line x1="32" y1="50" x2="68" y2="50"/>
-      </svg>`;
  
   const cardsSection = document.getElementById('cardsSection');
   products.forEach(([name, tag, desc, pres, price, image], i) => {
@@ -322,7 +316,7 @@
       <p class="desc">${desc}</p>
       <p>${pres}</p>
       <div class="price">${price}</div>
-      <a class="order-btn" data-hover href="https://www.instagram.com/peaknutritiongt/" target="_blank" rel="noopener">realiza tu pedido &rarr;</a>
+      <a class="order-btn" data-hover href="https://ig.me/m/peaknutritiongt" target="_blank" rel="noopener">realiza tu pedido &rarr;</a>
     `;
     cardsSection.appendChild(card);
   });
